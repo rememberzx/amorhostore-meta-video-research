@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AmorhoStore Meta 视频素材研究</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf9;
+      --ink: #1f2d2a;
+      --muted: #5f6a66;
+      --line: #d9d2c8;
+      --accent: #0d7d6f;
+      --accent2: #f09240;
+      --shadow: 0 10px 24px rgba(20, 34, 31, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(70rem 35rem at 96% -8%, rgba(13,125,111,0.13), transparent 60%),
+        radial-gradient(55rem 30rem at -8% 10%, rgba(240,146,64,0.12), transparent 60%),
+        var(--bg);
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      width: min(1220px, 94vw);
+      margin: 0 auto;
+      padding: 26px 0 46px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f6f1e8 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2vw + 1rem, 2.1rem);
+      letter-spacing: .2px;
+    }
+    .sub { margin: 8px 0 14px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: .82rem;
+      font-weight: 700;
+      border: 1px solid #b7c8c5;
+      background: #eef8f6;
+      color: #1e5d56;
+    }
+    .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: .9rem;
+      font-weight: 700;
+      border: 1px solid #166a60;
+      color: #fff;
+      background: linear-gradient(180deg, #108678, #0b6d61);
+      display: inline-block;
+    }
+    .btn.alt {
+      color: #7c4919;
+      background: #fff8f1;
+      border-color: #d8b896;
+    }
+    .title {
+      margin: 24px 0 12px;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      display: block;
+      background: #101312;
+      aspect-ratio: 16/9;
+    }
+    .body { padding: 12px; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand { font-weight: 800; font-size: 1.03rem; }
+    .tag {
+      font-size: .75rem;
+      border-radius: 999px;
+      border: 1px solid #c4d7d4;
+      background: #eff8f6;
+      color: #1f5c56;
+      padding: 3px 8px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .meta {
+      margin-top: 8px;
+      font-size: .84rem;
+      color: #54615d;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 8px;
+    }
+    .hook {
+      margin-top: 8px;
+      border-left: 4px solid #1f8f81;
+      background: #f2fbf9;
+      border-radius: 7px;
+      padding: 7px 8px;
+      font-size: .86rem;
+    }
+    .insight {
+      margin-top: 7px;
+      border-left: 4px solid var(--accent2);
+      background: #fff7ef;
+      border-radius: 7px;
+      padding: 7px 8px;
+      font-size: .84rem;
+      color: #5f4222;
+    }
+    .action {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .action a {
+      text-decoration: none;
+      font-size: .8rem;
+      font-weight: 700;
+      color: #273634;
+      border: 1px solid #c2cbca;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: #fbfcfb;
+    }
+    .strategy {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fffefb;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      margin-top: 12px;
+    }
+    .strategy p { margin: 8px 0 0; color: #4b5855; font-size: .92rem; }
+    .foot {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed #c9c1b5;
+      font-size: .84rem;
+      color: #5d6865;
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>AmorhoStore Meta 视频素材研究（公网版）</h1>
+      <p class="sub">10 条可参考视频素材，均为 Active 且存活超过 14 天。用于脚本拆解与创意方向共识。</p>
+      <div class="chips">
+        <span class="chip">样本 10 条</span>
+        <span class="chip">视频占比 100%</span>
+        <span class="chip">Active 10/10</span>
+        <span class="chip">最短存活 15 天</span>
+        <span class="chip">数据截止 2026-03-11</span>
+      </div>
+      <div class="links">
+        <a class="btn" href="https://files.catbox.moe/vsd9i2.md" target="_blank" rel="noopener">查看完整中文报告</a>
+        <a class="btn alt" href="https://files.catbox.moe/n2947s.csv" target="_blank" rel="noopener">下载样本 CSV</a>
+      </div>
+    </section>
+
+    <h2 class="title">素材清单（点击可播放）</h2>
+    <section class="grid">
+      <article class="card">
+        <video controls preload="metadata" poster="https://files.catbox.moe/arrcy9.jpg" src="https://files.catbox.moe/eelovs.mp4"></video>
+        <div class="body">
+          <div class="row"><div class="brand">Artessa</div><span class="tag">高相似</span></div>
+          <div class="meta"><div>Ad ID: 799181472543102</div><div>上线: 2026-02-23</div><div>存活: 16 天</div><div>时长: 48.5s</div><div>CTA: Shop now</div><div>状态: Active</div></div>
+          <div class="hook"><strong>Hook:</strong> Bathroom Luxury Starts With Better Lighting</div>
+          <div class="insight"><strong>启发:</strong> 首帧直接给升级结果，适合冷启动 CTR。</div>
+          <div class="action"><a href="https://www.facebook.com/ads/library?id=799181472543102" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/eelovs.mp4" target="_blank" rel="noopener">视频直链</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls preload="metadata" poster="https://files.catbox.moe/bl3uzb.jpg" src="https://files.catbox.moe/pt6gyt.mp4"></video>
+        <div class="body">
+          <div class="row"><div class="brand">Allsumhome</div><span class="tag">高相似</span></div>
+          <div class="meta"><div>Ad ID: 3000063510452823</div><div>上线: 2026-02-09</div><div>存活: 30 天</div><div>时长: 31.3s</div><div>CTA: Shop now</div><div>状态: Active</div></div>
+          <div class="hook"><strong>Hook:</strong> edge-lit + anti-fog + outlet + clock</div>
+          <div class="insight"><strong>启发:</strong> 四个功能点并列，信息密度高且可重复消费。</div>
+          <div class="action"><a href="https://www.facebook.com/ads/library?id=3000063510452823" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/pt6gyt.mp4" target="_blank" rel="noopener">视频直链</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls preload="metadata" poster="https://files.catbox.moe/sbcsfv.jpg" src="https://files.catbox.moe/xb9aqc.mp4"></video>
+        <div class="body">
+          <div class="row"><div class="brand">Wellfor group</div><span class="tag">高相似</span></div>
+          <div class="meta"><div>Ad ID: 778513641941347</div><div>上线: 2026-01-30</div><div>存活: 40 天</div><div>时长: 24.4s</div><div>CTA: Shop now</div><div>状态: Active</div></div>
+          <div class="hook"><strong>Hook:</strong> Mirror + Storage + Lighting — In One</div>
+          <div class="insight"><strong>启发:</strong> 卖点聚焦“一体化”，叠加折扣/免运/保修。</div>
+          <div class="action"><a href="https://www.facebook.com/ads/library?id=778513641941347" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/xb9aqc.mp4" target="_blank" rel="noopener">视频直链</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls preload="metadata" poster="https://files.catbox.moe/hr6mtc.jpg" src="https://files.catbox.moe/w4hukp.mp4"></video>
+        <div class="body">
+          <div class="row"><div class="brand">ModDwell</div><span class="tag">高相似</span></div>
+          <div class="meta"><div>Ad ID: 1796213701060492</div><div>上线: 2026-02-21</div><div>存活: 18 天</div><div>时长: 9.9s</div><div>CTA: Get quote</div><div>状态: Active</div></div>
+          <div class="hook"><strong>Hook:</strong> Luxury Mirror. Hidden Storage. Zero Clutter.</div>
+          <div class="insight"><strong>启发:</strong> 9-12 秒短素材可作为高频上新模板。</div>
+          <div class="action"><a href="https://www.facebook.com/ads/library?id=1796213701060492" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/w4hukp.mp4" target="_blank" rel="noopener">视频直链</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls preload="metadata" poster="https://files.catbox.moe/pyiuni.jpg" src="https://files.catbox.moe/z4enly.mp4"></video>
+        <div class="body">
+          <div class="row"><div class="brand">Ballard Interiors</div><span class="tag">中相似</span></div>
+          <div class="meta"><div>Ad ID: 950804000851184</div><div>上线: 2026-02-24</div><div>存活: 15 天</div><div>时长: 110.4s</div><div>CTA: Get offer</div><div>状态: Active</div></div>
+          <div class="hook"><strong>Hook:</strong> Claim Free In Home Consultation</div>
+          <div class="insight"><strong>启发:</strong> “免费咨询”承诺可迁移为尺寸/安装建议，提高咨询率。</div>
+          <div class="action"><a href="https://www.facebook.com/ads/library?id=950804000851184" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/z4enly.mp4" target="_blank" rel="noopener">视频直链</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls preload="metadata" poster="https://files.catbox.moe/l5xt4h.jpg" src="https://files.catbox.moe/7prkzj.mp4"></video>
+        <div class="body">
+          <div class="row"><div class="brand">Kuda Bathrooms</div><span class="tag">低相似</span></div>
+          <div class="meta"><div>Ad ID: 3906652536267698</div><div>上线: 2025-06-04</div><div>存活: 280 天</div><div>时长: 28.8s</div><div>CTA: Get quote</div><div>状态: Active</div></div>
+          <div class="hook"><strong>Hook:</strong> Finished-project reveal + ambiance</div>
+          <div class="insight"><strong>启发:</strong> 适合作为品牌层素材，不建议做冷启主力。</div>
+          <div class="action"><a href="https://www.facebook.com/ads/library?id=3906652536267698" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/7prkzj.mp4" target="_blank" rel="noopener">视频直链</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls preload="metadata" poster="https://files.catbox.moe/qk8aim.jpg" src="https://files.catbox.moe/i45u8o.mp4"></video>
+        <div class="body">
+          <div class="row"><div class="brand">Hallam Interiors</div><span class="tag">低相似</span></div>
+          <div class="meta"><div>Ad ID: 1239156847787795</div><div>上线: 2025-05-14</div><div>存活: 301 天</div><div>时长: 65.8s</div><div>CTA: Learn more</div><div>状态: Active</div></div>
+          <div class="hook"><strong>Hook:</strong> Free 3D Bathroom Design & Quote</div>
+          <div class="insight"><strong>启发:</strong> 服务承诺+案例证明，对高客单决策有效。</div>
+          <div class="action"><a href="https://www.facebook.com/ads/library?id=1239156847787795" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/i45u8o.mp4" target="_blank" rel="noopener">视频直链</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls preload="metadata" poster="https://files.catbox.moe/xlr9jk.jpg" src="https://files.catbox.moe/pp8nrb.mp4"></video>
+        <div class="body">
+          <div class="row"><div class="brand">Desire Basements</div><span class="tag">中相似</span></div>
+          <div class="meta"><div>Ad ID: 1372320704679376</div><div>上线: 2025-11-30</div><div>存活: 101 天</div><div>时长: 48.8s</div><div>CTA: Visit Instagram profile</div><div>状态: Active</div></div>
+          <div class="hook"><strong>Hook:</strong> Custom bathroom showcase + LED mirror detail</div>
+          <div class="insight"><strong>启发:</strong> 镜柜融入空间结果，可提升审美与价值感。</div>
+          <div class="action"><a href="https://www.facebook.com/ads/library?id=1372320704679376" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/pp8nrb.mp4" target="_blank" rel="noopener">视频直链</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls preload="metadata" poster="https://files.catbox.moe/glk5yg.jpg" src="https://files.catbox.moe/feu38a.mp4"></video>
+        <div class="body">
+          <div class="row"><div class="brand">Diniart.com</div><span class="tag">低相似</span></div>
+          <div class="meta"><div>Ad ID: 720567214067083</div><div>上线: 2025-06-24</div><div>存活: 260 天</div><div>时长: 41.0s</div><div>CTA: Send message</div><div>状态: Active</div></div>
+          <div class="hook"><strong>Hook:</strong> LED touch mirror wholesale/custom size</div>
+          <div class="insight"><strong>启发:</strong> 可吸收“可定制尺寸”表达，不照搬批发导向文案。</div>
+          <div class="action"><a href="https://www.facebook.com/ads/library?id=720567214067083" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/feu38a.mp4" target="_blank" rel="noopener">视频直链</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls preload="metadata" poster="https://files.catbox.moe/8odk1c.jpg" src="https://files.catbox.moe/irhjgi.mp4"></video>
+        <div class="body">
+          <div class="row"><div class="brand">FK Home Warehouse</div><span class="tag">中相似</span></div>
+          <div class="meta"><div>Ad ID: 789059637559595</div><div>上线: 2026-02-11</div><div>存活: 28 天</div><div>时长: 88.4s</div><div>CTA: Send message</div><div>状态: Active</div></div>
+          <div class="hook"><strong>Hook:</strong> Home depot showroom walk-through</div>
+          <div class="insight"><strong>启发:</strong> 可做“全系列镜柜矩阵”素材承接多款式需求。</div>
+          <div class="action"><a href="https://www.facebook.com/ads/library?id=789059637559595" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/irhjgi.mp4" target="_blank" rel="noopener">视频直链</a></div>
+        </div>
+      </article>
+    </section>
+
+    <h2 class="title">AmorhoStore 脚本策略（执行版）</h2>
+    <section class="strategy">
+      <strong>策略 A（冷启动）:</strong>
+      <p>0-2s 痛点钩子 -> 3-10s 产品登场 -> 11-22s 防雾/灯光/收纳/插座 -> 23-30s 保障+CTA。</p>
+      <strong>策略 B（放量）:</strong>
+      <p>Before/After 强对比 + 日常动作镜头 + 一句话结果承诺。</p>
+      <strong>策略 C（再营销）:</strong>
+      <p>FAQ 快答（尺寸/安装/售后）+ 风险逆转（保修/退换）+ 限时行动号召。</p>
+    </section>
+
+    <div class="foot">本页面用于创意研究与脚本拆解，不建议直接复制他人素材。建议结合你账户真实 CTR/CPA/ROAS 决策。</div>
+  </main>
+</body>
+</html>
