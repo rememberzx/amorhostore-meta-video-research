@@ -76,10 +76,33 @@
       font-size: 1.12rem;
       font-weight: 800;
     }
+    .conclusion-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-bottom: 8px;
+    }
+    .conclusion {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fffefb;
+      box-shadow: var(--shadow);
+      padding: 12px;
+    }
+    .conclusion h3 {
+      margin: 0 0 6px;
+      font-size: .98rem;
+      color: #13534b;
+    }
+    .conclusion p {
+      margin: 0;
+      color: #4a5754;
+      font-size: .9rem;
+    }
     .grid {
       display: grid;
       gap: 14px;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
     }
     .card {
       border: 1px solid var(--line);
@@ -127,6 +150,20 @@
       border-radius: 7px;
       padding: 7px 8px;
       font-size: .86rem;
+    }
+    .analysis {
+      margin-top: 7px;
+      border-radius: 8px;
+      padding: 8px 9px;
+      font-size: .84rem;
+      color: #2f3f3b;
+      border: 1px solid #cfe0dd;
+      background: #f7fcfb;
+    }
+    .analysis strong { color: #174f48; }
+    .analysis.visual {
+      border-color: #edd7be;
+      background: #fff9f2;
     }
     .insight {
       margin-top: 7px;
@@ -178,8 +215,8 @@
 <body>
   <main class="wrap">
     <section class="hero">
-      <h1>AmorhoStore Meta 视频素材研究（公网版）</h1>
-      <p class="sub">10 条可参考视频素材，均为 Active 且存活超过 14 天。用于脚本拆解与创意方向共识。</p>
+      <h1>AmorhoStore Meta 视频素材研究（脚本+画面拆解版）</h1>
+      <p class="sub">基于 10 条仍在投放且存活超过 14 天的视频素材，补充脚本结构、画面结构与可迁移启发点，供你直接用于下一轮创意脚本会。</p>
       <div class="chips">
         <span class="chip">样本 10 条</span>
         <span class="chip">视频占比 100%</span>
@@ -193,7 +230,31 @@
       </div>
     </section>
 
-    <h2 class="title">素材清单（点击可播放）</h2>
+    <h2 class="title">10 条视频共性结论</h2>
+    <section class="conclusion-grid">
+      <article class="conclusion">
+        <h3>结论 1: 3 秒内必须完成“问题或结果”开场</h3>
+        <p>高存活视频要么首帧给改造结果（灯光/空间质感），要么先抛旧浴室痛点，再进入产品演示。</p>
+      </article>
+      <article class="conclusion">
+        <h3>结论 2: 脚本核心是“功能三连到四连”</h3>
+        <p>防雾、灯光、收纳、插座/时钟最常被连贯展示；功能越成套，用户越容易理解高客单价理由。</p>
+      </article>
+      <article class="conclusion">
+        <h3>结论 3: 促转化靠“风险逆转”而非单纯美感</h3>
+        <p>折扣、免运、保修、免费咨询/设计这类承诺频繁出现，说明信任要素是新品牌冷启动的关键。</p>
+      </article>
+      <article class="conclusion">
+        <h3>结论 4: 画面结构是“场景全景 + 功能特写 + 使用动作”</h3>
+        <p>表现最稳的素材都在同一条片里覆盖空间感、细节感、使用感，避免只拍“好看但不解释”。</p>
+      </article>
+      <article class="conclusion">
+        <h3>结论 5: 时长分层明确</h3>
+        <p>9-30s 用于冷启效率；45-110s 更偏讲解和信任建立。建议短长双轨并行，不要单一时长。</p>
+      </article>
+    </section>
+
+    <h2 class="title">素材清单（脚本拆解 + 画面拆解 + 启发点）</h2>
     <section class="grid">
       <article class="card">
         <video controls preload="metadata" poster="https://files.catbox.moe/arrcy9.jpg" src="https://files.catbox.moe/eelovs.mp4"></video>
@@ -201,7 +262,9 @@
           <div class="row"><div class="brand">Artessa</div><span class="tag">高相似</span></div>
           <div class="meta"><div>Ad ID: 799181472543102</div><div>上线: 2026-02-23</div><div>存活: 16 天</div><div>时长: 48.5s</div><div>CTA: Shop now</div><div>状态: Active</div></div>
           <div class="hook"><strong>Hook:</strong> Bathroom Luxury Starts With Better Lighting</div>
-          <div class="insight"><strong>启发:</strong> 首帧直接给升级结果，适合冷启动 CTR。</div>
+          <div class="analysis"><strong>脚本拆解:</strong> 开箱/安装场景 -> 点亮镜面 -> 不同浴室环境展示 -> 夜间氛围收尾，叠加“升级感”叙述。</div>
+          <div class="analysis visual"><strong>画面拆解:</strong> 竖屏 UGC 感强，真人出镜 + 手持拍摄；多次明暗对比强化“灯光提升前后差异”。</div>
+          <div class="insight"><strong>简短启发:</strong> AmorhoStore 可直接测试“安装后首次点亮”作为前三秒主镜头。</div>
           <div class="action"><a href="https://www.facebook.com/ads/library?id=799181472543102" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/eelovs.mp4" target="_blank" rel="noopener">视频直链</a></div>
         </div>
       </article>
@@ -212,7 +275,9 @@
           <div class="row"><div class="brand">Allsumhome</div><span class="tag">高相似</span></div>
           <div class="meta"><div>Ad ID: 3000063510452823</div><div>上线: 2026-02-09</div><div>存活: 30 天</div><div>时长: 31.3s</div><div>CTA: Shop now</div><div>状态: Active</div></div>
           <div class="hook"><strong>Hook:</strong> edge-lit + anti-fog + outlet + clock</div>
-          <div class="insight"><strong>启发:</strong> 四个功能点并列，信息密度高且可重复消费。</div>
+          <div class="analysis"><strong>脚本拆解:</strong> 浴室场景建立 -> 开门展示收纳 -> 插座/时钟/防雾逐项说明 -> 回到整体空间并呼叫购买。</div>
+          <div class="analysis visual"><strong>画面拆解:</strong> 固定镜头+轻推进，功能特写占比高；字幕解释密集，适合无声播放理解。</div>
+          <div class="insight"><strong>简短启发:</strong> 可复制“1条视频讲清4个功能点”的信息密度模型。</div>
           <div class="action"><a href="https://www.facebook.com/ads/library?id=3000063510452823" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/pt6gyt.mp4" target="_blank" rel="noopener">视频直链</a></div>
         </div>
       </article>
@@ -223,7 +288,9 @@
           <div class="row"><div class="brand">Wellfor group</div><span class="tag">高相似</span></div>
           <div class="meta"><div>Ad ID: 778513641941347</div><div>上线: 2026-01-30</div><div>存活: 40 天</div><div>时长: 24.4s</div><div>CTA: Shop now</div><div>状态: Active</div></div>
           <div class="hook"><strong>Hook:</strong> Mirror + Storage + Lighting — In One</div>
-          <div class="insight"><strong>启发:</strong> 卖点聚焦“一体化”，叠加折扣/免运/保修。</div>
+          <div class="analysis"><strong>脚本拆解:</strong> 痛点提问开场 -> 功能快切（灯光/插座/触控）-> 顶部长期挂保障利益点（运费/退货/保修）-> CTA。</div>
+          <div class="analysis visual"><strong>画面拆解:</strong> 低光氛围 + 功能特写；上下文字条长期在线，形成“看几秒也能读懂”的广告结构。</div>
+          <div class="insight"><strong>简短启发:</strong> 建议你做“顶部利益条常驻”的版本，提升短停留用户的信息获取率。</div>
           <div class="action"><a href="https://www.facebook.com/ads/library?id=778513641941347" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/xb9aqc.mp4" target="_blank" rel="noopener">视频直链</a></div>
         </div>
       </article>
@@ -234,7 +301,9 @@
           <div class="row"><div class="brand">ModDwell</div><span class="tag">高相似</span></div>
           <div class="meta"><div>Ad ID: 1796213701060492</div><div>上线: 2026-02-21</div><div>存活: 18 天</div><div>时长: 9.9s</div><div>CTA: Get quote</div><div>状态: Active</div></div>
           <div class="hook"><strong>Hook:</strong> Luxury Mirror. Hidden Storage. Zero Clutter.</div>
-          <div class="insight"><strong>启发:</strong> 9-12 秒短素材可作为高频上新模板。</div>
+          <div class="analysis"><strong>脚本拆解:</strong> 一句价值主张 + 开合动作证明“镜柜一体化” + 品牌 Logo 结尾，纯极短结构。</div>
+          <div class="analysis visual"><strong>画面拆解:</strong> 高质感渲染/棚拍感，几乎无人物；画面干净、镜头少，强调“高级感”和秩序感。</div>
+          <div class="insight"><strong>简短启发:</strong> AmorhoStore 可做 10 秒“极简卖点版”作为高频上新素材。</div>
           <div class="action"><a href="https://www.facebook.com/ads/library?id=1796213701060492" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/w4hukp.mp4" target="_blank" rel="noopener">视频直链</a></div>
         </div>
       </article>
@@ -245,7 +314,9 @@
           <div class="row"><div class="brand">Ballard Interiors</div><span class="tag">中相似</span></div>
           <div class="meta"><div>Ad ID: 950804000851184</div><div>上线: 2026-02-24</div><div>存活: 15 天</div><div>时长: 110.4s</div><div>CTA: Get offer</div><div>状态: Active</div></div>
           <div class="hook"><strong>Hook:</strong> Claim Free In Home Consultation</div>
-          <div class="insight"><strong>启发:</strong> “免费咨询”承诺可迁移为尺寸/安装建议，提高咨询率。</div>
+          <div class="analysis"><strong>脚本拆解:</strong> 真人讲解开场 -> 3步行动路径（填表/预约/报价）-> 局部功能演示 -> 免费咨询重复强调。</div>
+          <div class="analysis visual"><strong>画面拆解:</strong> 人物口播 + 场景切镜；字幕分句强调关键词，可信度来自“人+真实场地”而非高级制作。</div>
+          <div class="insight"><strong>简短启发:</strong> 你可测试“创始人/安装师傅出镜讲解版”，降低陌生用户信任门槛。</div>
           <div class="action"><a href="https://www.facebook.com/ads/library?id=950804000851184" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/z4enly.mp4" target="_blank" rel="noopener">视频直链</a></div>
         </div>
       </article>
@@ -256,7 +327,9 @@
           <div class="row"><div class="brand">Kuda Bathrooms</div><span class="tag">低相似</span></div>
           <div class="meta"><div>Ad ID: 3906652536267698</div><div>上线: 2025-06-04</div><div>存活: 280 天</div><div>时长: 28.8s</div><div>CTA: Get quote</div><div>状态: Active</div></div>
           <div class="hook"><strong>Hook:</strong> Finished-project reveal + ambiance</div>
-          <div class="insight"><strong>启发:</strong> 适合作为品牌层素材，不建议做冷启主力。</div>
+          <div class="analysis"><strong>脚本拆解:</strong> 几乎无硬销售文案，按“整体空间 -> 局部细节 -> 品牌露出”顺序完成展示型叙事。</div>
+          <div class="analysis visual"><strong>画面拆解:</strong> 浴室漫游镜头，木纹+石材+圆镜灯带统一风格，强调“完成态效果”而非参数说明。</div>
+          <div class="insight"><strong>简短启发:</strong> 适合作为你品牌层素材，但需叠加功能字幕用于冷启动转化。</div>
           <div class="action"><a href="https://www.facebook.com/ads/library?id=3906652536267698" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/7prkzj.mp4" target="_blank" rel="noopener">视频直链</a></div>
         </div>
       </article>
@@ -267,7 +340,9 @@
           <div class="row"><div class="brand">Hallam Interiors</div><span class="tag">低相似</span></div>
           <div class="meta"><div>Ad ID: 1239156847787795</div><div>上线: 2025-05-14</div><div>存活: 301 天</div><div>时长: 65.8s</div><div>CTA: Learn more</div><div>状态: Active</div></div>
           <div class="hook"><strong>Hook:</strong> Free 3D Bathroom Design & Quote</div>
-          <div class="insight"><strong>启发:</strong> 服务承诺+案例证明，对高客单决策有效。</div>
+          <div class="analysis"><strong>脚本拆解:</strong> 先打旧浴室痛点，再抛“免费3D设计+报价”，中段展示改造案例，尾段回到行动召唤。</div>
+          <div class="analysis visual"><strong>画面拆解:</strong> 大字字幕占画面中心，强调“FLOATING VANITY / FREE QUOTATION”等关键词，适配无声浏览。</div>
+          <div class="insight"><strong>简短启发:</strong> 你可把“免费尺寸建议”做成同款字幕强提示，提高咨询转化。</div>
           <div class="action"><a href="https://www.facebook.com/ads/library?id=1239156847787795" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/i45u8o.mp4" target="_blank" rel="noopener">视频直链</a></div>
         </div>
       </article>
@@ -278,7 +353,9 @@
           <div class="row"><div class="brand">Desire Basements</div><span class="tag">中相似</span></div>
           <div class="meta"><div>Ad ID: 1372320704679376</div><div>上线: 2025-11-30</div><div>存活: 101 天</div><div>时长: 48.8s</div><div>CTA: Visit Instagram profile</div><div>状态: Active</div></div>
           <div class="hook"><strong>Hook:</strong> Custom bathroom showcase + LED mirror detail</div>
-          <div class="insight"><strong>启发:</strong> 镜柜融入空间结果，可提升审美与价值感。</div>
+          <div class="analysis"><strong>脚本拆解:</strong> 以空间巡游代替口播，按照“整体布局 -> 卫浴组件 -> 灯光细节”逐层展示定制价值。</div>
+          <div class="analysis visual"><strong>画面拆解:</strong> 灰调高端风格、广角到细节切换平稳；重点是材质统一和灯带氛围，不强调价格与优惠。</div>
+          <div class="insight"><strong>简短启发:</strong> AmorhoStore 可单独做“高端氛围片”承接审美用户，再用功能片转化。</div>
           <div class="action"><a href="https://www.facebook.com/ads/library?id=1372320704679376" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/pp8nrb.mp4" target="_blank" rel="noopener">视频直链</a></div>
         </div>
       </article>
@@ -289,7 +366,9 @@
           <div class="row"><div class="brand">Diniart.com</div><span class="tag">低相似</span></div>
           <div class="meta"><div>Ad ID: 720567214067083</div><div>上线: 2025-06-24</div><div>存活: 260 天</div><div>时长: 41.0s</div><div>CTA: Send message</div><div>状态: Active</div></div>
           <div class="hook"><strong>Hook:</strong> LED touch mirror wholesale/custom size</div>
-          <div class="insight"><strong>启发:</strong> 可吸收“可定制尺寸”表达，不照搬批发导向文案。</div>
+          <div class="analysis"><strong>脚本拆解:</strong> 以“供货能力/款式丰富/可定制”作为主叙事，电话与联系方式长驻，偏渠道获客话术。</div>
+          <div class="analysis visual"><strong>画面拆解:</strong> 镜墙货盘高速扫拍，品牌水印+电话号码持续出现，重点在“可选款多”而非单款深讲。</div>
+          <div class="insight"><strong>简短启发:</strong> 你可借鉴“SKU矩阵展示镜头”，但文案要改成 C 端利益点。</div>
           <div class="action"><a href="https://www.facebook.com/ads/library?id=720567214067083" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/feu38a.mp4" target="_blank" rel="noopener">视频直链</a></div>
         </div>
       </article>
@@ -300,23 +379,25 @@
           <div class="row"><div class="brand">FK Home Warehouse</div><span class="tag">中相似</span></div>
           <div class="meta"><div>Ad ID: 789059637559595</div><div>上线: 2026-02-11</div><div>存活: 28 天</div><div>时长: 88.4s</div><div>CTA: Send message</div><div>状态: Active</div></div>
           <div class="hook"><strong>Hook:</strong> Home depot showroom walk-through</div>
-          <div class="insight"><strong>启发:</strong> 可做“全系列镜柜矩阵”素材承接多款式需求。</div>
+          <div class="analysis"><strong>脚本拆解:</strong> 真人导购式口播，逐个演示不同卫浴 SKU，最后给门店地址和联系方式，典型门店引流脚本。</div>
+          <div class="analysis visual"><strong>画面拆解:</strong> 店内实拍 + 演示动作 + 末尾地址大字幕；画面信息量大，强调“来店可看可买”。</div>
+          <div class="insight"><strong>简短启发:</strong> 你可做“1条视频展示3个热卖款”的导购版，提高中后段留存。</div>
           <div class="action"><a href="https://www.facebook.com/ads/library?id=789059637559595" target="_blank" rel="noopener">Ad Library</a><a href="https://files.catbox.moe/irhjgi.mp4" target="_blank" rel="noopener">视频直链</a></div>
         </div>
       </article>
     </section>
 
-    <h2 class="title">AmorhoStore 脚本策略（执行版）</h2>
+    <h2 class="title">AmorhoStore 下一轮脚本优先级（基于以上10条）</h2>
     <section class="strategy">
-      <strong>策略 A（冷启动）:</strong>
-      <p>0-2s 痛点钩子 -> 3-10s 产品登场 -> 11-22s 防雾/灯光/收纳/插座 -> 23-30s 保障+CTA。</p>
-      <strong>策略 B（放量）:</strong>
-      <p>Before/After 强对比 + 日常动作镜头 + 一句话结果承诺。</p>
-      <strong>策略 C（再营销）:</strong>
-      <p>FAQ 快答（尺寸/安装/售后）+ 风险逆转（保修/退换）+ 限时行动号召。</p>
+      <strong>优先级 A（冷启动主力）:</strong>
+      <p>0-3s 痛点/结果开场 + 10-20s 功能三连/四连 + 保修/免运/退换 + Shop Now。建议先上 15-30s 版本。</p>
+      <strong>优先级 B（放量补充）:</strong>
+      <p>Before/After 空间改造叙事，镜头结构固定为“全景 -> 特写 -> 使用动作 -> 全景收尾”。</p>
+      <strong>优先级 C（再营销）:</strong>
+      <p>真人讲解或 FAQ 快答，专门处理安装、尺寸、售后疑虑，长度 35-60s。</p>
     </section>
 
-    <div class="foot">本页面用于创意研究与脚本拆解，不建议直接复制他人素材。建议结合你账户真实 CTR/CPA/ROAS 决策。</div>
+    <div class="foot">说明：脚本与画面拆解基于广告文案、关键帧抽样与公开视频观察，用于创意策略参考，不建议直接复制他人素材。</div>
   </main>
 </body>
 </html>
